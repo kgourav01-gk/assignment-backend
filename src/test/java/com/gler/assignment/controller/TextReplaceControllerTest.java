@@ -21,34 +21,36 @@ class TextReplaceControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
+    private static final String ENDPOINT = "/api/assignments/replace";
+
     @Test
-    @DisplayName("GET /replace - Status 200 with transformed text")
+    @DisplayName("GET /api/assignments/replace - Status 200 with transformed text")
     void apiValidStringReturnOk() throws Exception {
-        mockMvc.perform(get("/replace").param("text", "elephant"))
+        mockMvc.perform(get(ENDPOINT).param("text", "elephant"))
                 .andExpect(status().isOk())
                 .andExpect(content().string("*lephan$"));
     }
 
     @Test
-    @DisplayName("GET /replace - Status 200 with empty body for length = 2")
+    @DisplayName("GET /api/assignments/replace - Status 200 with empty body for length = 2")
     void apiLengthTwoReturnOkWithEmptyBody() throws Exception {
-        mockMvc.perform(get("/replace").param("text", "xy"))
+        mockMvc.perform(get(ENDPOINT).param("text", "xy"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(""));
     }
 
     @Test
-    @DisplayName("GET /replace - Status 400 caught by Advice for string length < 2")
+    @DisplayName("GET /api/assignments/replace - Status 400 caught by Advice for string length < 2")
     void apiLengthLessThanTwoReturnBadRequest() throws Exception {
-        mockMvc.perform(get("/replace").param("text", "x"))
+        mockMvc.perform(get(ENDPOINT).param("text", "x"))
                 .andExpect(status().isBadRequest())
                 .andExpect(content().string("Text length must be at least 2 characters."));
     }
 
     @Test
-    @DisplayName("GET /replace - Status 400 caught by Advice when parameter is missing entirely")
+    @DisplayName("GET /api/assignments/replace - Status 400 caught by Advice when parameter is missing entirely")
     void apiMissingParamReturnBadRequest() throws Exception {
-        mockMvc.perform(get("/replace"))
+        mockMvc.perform(get(ENDPOINT))
                 .andExpect(status().isBadRequest())
                 .andExpect(content().string("Query parameter 'text' is missing."));
     }
